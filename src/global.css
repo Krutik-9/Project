@@ -1,0 +1,133 @@
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700&display=swap");
+@layer theme, base, components, utilities;
+@config "../tailwind.config.js";
+
+html {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  @apply leading-[normal];
+}
+
+#root {
+  width: 100%;
+  position: relative;
+  /* overflow must be visible so scaled content doesn't get clipped */
+  overflow: visible;
+}
+
+/* The 1440px design wrapper that gets CSS-scaled */
+#root > div {
+  transform-origin: top left;
+  will-change: transform;
+  overflow-x: hidden;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-width: 0;
+  }
+}
+
+/* Prevent blue selection highlight on decorative blurred overlay elements */
+img[class*="blur"],
+div[class*="blur"] {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ─── Mobile View (≤766px) ────────────────────────────────────────────────── */
+/* Scale root font-size so all rem units shrink proportionally with viewport.
+   At 766px: font-size = 17.5086px (= 766/43.75). Below that it scales down.
+   This means the full 766px mobile design fits any narrower screen perfectly —
+   no right gap, no extra height, no collisions. No JS transform needed. */
+@media (max-width: 766px) {
+  html {
+    font-size: min(17.5086px, calc(100vw / 43.75));
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  #root > div {
+    transform: none !important;
+    width: 100% !important;
+    min-width: unset !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* Shared interactive motion helpers (no default visual change). */
+.interactive-card-lift {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    background 0.28s ease;
+}
+
+.interactive-card-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+}
+
+.interactive-card-lift:active {
+  transform: translateY(-3px);
+}
+
+.interactive-button-pop {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    background 0.22s ease;
+}
+
+.interactive-button-pop:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(0, 77, 165, 0.26);
+}
+
+.interactive-button-pop:active {
+  transform: translateY(-2px);
+}
+
+.interactive-icon-pop {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.interactive-icon-pop:hover {
+  transform: translateY(-5px);
+}
+
+.interactive-icon-pop:active {
+  transform: translateY(-2px);
+}
+
+/* ── GET IN TOUCH input placeholder styling ── */
+#section-contact input::placeholder {
+  color: #1a3a6b;
+  opacity: 0.7;
+}
+#section-contact input:focus::placeholder {
+  opacity: 0;
+}
+#section-contact input {
+  color: #1a3a6b;
+  caret-color: #1a3a6b;
+}

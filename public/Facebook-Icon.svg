@@ -1,0 +1,9 @@
+<svg width="526" height="377" viewBox="0 0 526 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M250.802 19.6949L142.491 127.792L0 376.325H215.29C241.48 376.325 250.802 367.465 250.802 344.428V289.455C250.802 269.76 265.894 269.76 284.982 269.76H505.599C520.248 269.76 525.333 262.912 525.333 250.065V19.6949C525.333 7.29035 519.804 0 505.599 0H284.982C267.226 0 265.007 5.51824 250.802 19.6949Z" fill="url(#paint0_linear_192_557)"/>
+<defs>
+<linearGradient id="paint0_linear_192_557" x1="239.261" y1="0.201611" x2="382.621" y2="299.461" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EFF3FE"/>
+<stop offset="1" stop-color="#B4C7DF"/>
+</linearGradient>
+</defs>
+</svg>
