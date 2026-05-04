@@ -117,7 +117,7 @@ const MobilePhone = ({ className = "" }) => {
                To move UP/DOWN:    change bottom-[...] — more negative = further down
                To resize:          change h-[...] w-[...]                              */}
           <img
-            className="h-[29.663rem] w-[55rem] absolute !m-[0] left-[-2rem] bottom-[-23.025rem] object-cover object-left shrink-0 z-[1]"
+            className="h-[29.663rem] w-[55rem] absolute !m-[0] left-[10rem] bottom-[-23.025rem] object-cover object-left shrink-0 z-[1]"
             alt=""
             src="/Mask-group1@2x.png"
           />
